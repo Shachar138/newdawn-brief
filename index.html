@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0a0e15" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="New Dawn · שאלון מיתוג וויז'ן בורד" />
+<meta property="og:description" content="שאלון קצר לדיוק המיתוג, הלוגו והחומרים + ויז'ן בורד חופשי עם השראות, הקלטה קולית וצירוף קבצים." />
 <title>New Dawn · שאלון מיתוג</title>
 <style>
   :root {
@@ -12,7 +16,8 @@
   }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--ground); color:var(--text); font-family:"Segoe UI","Heebo",Arial,sans-serif; line-height:1.55; padding:24px 16px 76px; }
-  .wrap { max-width:780px; margin:0 auto; }
+  .wrap { max-width:780px; margin:0 auto; transition:max-width 180ms ease; }
+  body.vb-wide .wrap { max-width:1180px; }
   .hero { background:var(--panel); border:1px solid var(--border); border-top:2px solid var(--accent); border-radius:12px; padding:22px 24px; margin-bottom:18px; }
   .hero-top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:6px; }
   .kicker { font-size:12px; color:var(--muted); letter-spacing:0.03em; }
@@ -54,6 +59,8 @@
   .btn-quiet { background:var(--well); border:1px solid var(--border); color:var(--text-2); border-radius:7px; padding:6px 11px; font-family:inherit; font-size:12px; cursor:pointer; transition:all 120ms ease; }
   .btn-quiet:hover { border-color:var(--accent); color:var(--text); }
   .btn-quiet.active { background:#132f40; border-color:var(--accent); color:#a1dcf3; }
+  .btn-quiet.like-on { background:#21362e; border-color:#3a6b58; color:#a0c4b2; }
+  .btn-quiet.dislike-on { background:#3b2629; border-color:#734249; color:#e5a3ab; }
   .btn-quiet.recording { background:#3b2b2b; border-color:var(--danger); color:#f5c2c2; }
   .drop-zone { border:1px dashed var(--border); border-radius:10px; background:var(--card); padding:16px 18px; transition:border-color 120ms ease, background 120ms ease; }
   .drop-zone.dragover { border-color:var(--accent); background:#132333; }
@@ -73,9 +80,54 @@
   .toast-err { margin-top:12px; background:#3b2b2b; border:1px solid var(--danger); color:#f5c2c2; border-radius:8px; padding:10px 14px; font-size:13px; }
   .center-box { background:var(--panel); border:1px solid var(--border); border-top:2px solid var(--accent); border-radius:12px; padding:32px 24px; text-align:center; }
   .hidden { display:none; }
+
+  /* Vision Board Workspace */
+  .vb-layout { display:grid; grid-template-columns:360px 1fr; gap:16px; align-items:start; }
+  .vb-drawer { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:14px; }
+  .vb-tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+  .vb-tab { background:var(--well); border:1px solid var(--border); color:var(--muted); border-radius:7px; padding:6px 10px; font-size:12px; font-family:inherit; cursor:pointer; }
+  .vb-tab.active { background:#132f40; border-color:var(--accent); color:var(--text); font-weight:600; }
+  .vb-tray { display:grid; grid-template-columns:1fr 1fr; gap:10px; max-height:640px; overflow-y:auto; padding-left:2px; }
+  .vb-pick { background:var(--card); border:1px solid var(--border); border-radius:9px; overflow:hidden; display:flex; flex-direction:column; transition:border-color 120ms ease; }
+  .vb-pick.on-board { border-color:var(--ok); }
+  .vb-pick-img { width:100%; aspect-ratio:1/1; object-fit:cover; background:var(--well); cursor:zoom-in; display:block; }
+  .vb-pick-body { padding:8px; display:flex; flex-direction:column; gap:5px; flex:1; }
+  .vb-lens { display:inline-block; align-self:flex-start; font-size:10px; padding:2px 6px; border-radius:5px; background:var(--well); border:1px solid var(--border); color:var(--accent); font-weight:600; }
+  .vb-pick-title { font-size:12px; font-weight:600; color:var(--text); line-height:1.3; }
+  .vb-pick-note { font-size:11px; color:var(--muted); line-height:1.38; flex:1; }
+  .vb-canvas-panel { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:14px; }
+  .vb-toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
+  .vb-link-bar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; background:var(--well); border:1px solid var(--border); border-radius:8px; padding:10px; }
+  .vb-canvas { position:relative; min-height:560px; border:1px dashed var(--border); border-radius:10px; background-color:var(--well); background-image:radial-gradient(#223145 1px, transparent 1px); background-size:20px 20px; overflow:hidden; touch-action:none; }
+  .vb-empty { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; color:var(--muted); font-size:13px; pointer-events:none; }
+  .vb-card { position:absolute; width:212px; background:var(--card); border:1px solid var(--border); border-radius:10px; box-shadow:0 8px 22px rgba(0,0,0,0.42); overflow:hidden; user-select:none; }
+  .vb-card.like { border-color:#3d7a62; }
+  .vb-card.dislike { border-color:#7d444c; opacity:0.82; }
+  .vb-card-bar { display:flex; align-items:center; justify-content:space-between; gap:6px; padding:6px 8px; background:rgba(10,14,21,0.55); cursor:grab; border-bottom:1px solid var(--border); }
+  .vb-card-bar:active { cursor:grabbing; }
+  .vb-card-img { width:100%; max-height:165px; object-fit:cover; display:block; background:#090d13; cursor:zoom-in; }
+  .vb-card-body { padding:8px; display:flex; flex-direction:column; gap:6px; }
+  .vb-card-title { font-size:12px; font-weight:600; color:var(--text); line-height:1.3; word-break:break-word; }
+  .vb-card-dnote { font-size:11px; color:var(--muted); line-height:1.35; }
+  .vb-card-actions { display:flex; gap:6px; }
+  .vb-card-actions button { flex:1; padding:4px 6px; font-size:11px; }
+  .vb-card-note { width:100%; background:var(--well); border:1px solid var(--border); border-radius:6px; color:var(--text); padding:5px 7px; font-family:inherit; font-size:11px; resize:none; }
+  .vb-pin-box { padding:10px; background:#141f2d; border-bottom:1px solid var(--border); font-size:12px; color:#5ec8f2; word-break:break-all; }
+  .vb-pin-box a { color:#5ec8f2; }
+  .vb-presets { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 14px; }
+  .lightbox { position:fixed; inset:0; background:rgba(6,9,14,0.88); z-index:9999; display:flex; align-items:center; justify-content:center; padding:20px; }
+  .lightbox-inner { max-width:680px; width:100%; background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:16px; max-height:92vh; overflow-y:auto; }
+  .lightbox-inner img { width:100%; max-height:62vh; object-fit:contain; border-radius:8px; background:var(--well); display:block; margin-bottom:12px; }
+
+  @media (max-width:860px) {
+    .vb-layout { grid-template-columns:1fr; }
+    .vb-tray { max-height:360px; }
+    .vb-canvas { min-height:460px; }
+    .vb-card { width:182px; }
+  }
   @media (max-width:600px) {
-    .steps-bar { gap:10px; justify-content:space-between; }
-    .step-tab { font-size:13px; }
+    .steps-bar { gap:8px; justify-content:space-between; }
+    .step-tab { font-size:12.5px; }
     .axis-grid { grid-template-columns:1fr 1fr; row-gap:8px; column-gap:10px; }
     .axis-end { grid-row:1; }
     .axis-end.left { grid-row:1; text-align:left; }
@@ -96,38 +148,46 @@
       <div id="projDates" class="proj-dates hidden"></div>
       <p class="hero-desc" id="projDesc"></p>
       <div id="recapBox" class="recap-box hidden"></div>
-      <div class="prog-track"><div class="prog-fill" id="progFill" style="width:33%;"></div></div>
+      <div class="prog-track"><div class="prog-fill" id="progFill" style="width:25%;"></div></div>
       <div class="steps-bar" id="stepsBar"></div>
     </header>
     <div id="stepMount"></div>
     <div id="errBanner" class="toast-err hidden"></div>
     <div class="nav-bar">
-      <button type="button" class="btn-quiet" id="prevBtn">הקודם</button>
-      <span class="status-line" id="saveStatus">טיוטה נשמרת אוטומטית בדפדפן</span>
+      <button type="button" class="btn-quiet" id="prevBtn">חזרה</button>
+      <span class="status-line" id="saveStatus">הכל נשמר אוטומטית תוך כדי</span>
       <div>
-        <button type="button" class="btn-primary" id="nextBtn">לשלב הבא</button>
-        <button type="button" class="btn-primary hidden" id="submitBtn">שליחת התשובות</button>
+        <button type="button" class="btn-primary" id="nextBtn">המשך</button>
+        <button type="button" class="btn-primary hidden" id="submitBtn">שלח בריף</button>
       </div>
     </div>
   </div>
   <div class="wrap hidden" id="doneWrap">
     <div class="center-box" style="border-top-color:var(--ok);">
-      <h2 id="doneMsg">התשובות נשמרו, תודה.</h2>
+      <h2 id="doneMsg">הבריף נשלח ונשמר, תודה.</h2>
       <p id="doneSub" style="margin:10px 0 18px;font-size:13px;color:var(--muted);"></p>
-      <button type="button" class="btn-quiet" id="editAgainBtn">שכחתי משהו — חזרה לעדכון</button>
+      <button type="button" class="btn-quiet" id="editAgainBtn">שכחתי משהו — חזרה לטופס</button>
     </div>
   </div>
+  <div id="lightbox" class="lightbox hidden"></div>
 
 <script>
 const APPS_SCRIPT_API_URL = 'https://script.google.com/macros/s/AKfycbzHlJ_LYsSXW4OaS1hIv2xK9dWKvBw5q0yv-1kOqL51Bhz3lJ3VgqMEaJRgG6k7lskCjw/exec';
 
 const params = new URLSearchParams(window.location.search);
-const PROJECT_SLUG = (params.get('p') || '').trim();
+let PROJECT_SLUG = (params.get('p') || '').trim();
 const CLIENT_TOKEN = (params.get('t') || '').trim();
-const STORAGE_KEY = 'nd_cf_draft_' + PROJECT_SLUG;
+const SHORT_CODE = (params.get('c') || (window.location.hash || '').replace(/^#/, '')).trim();
+let STORAGE_KEY = 'nd_cf_draft_' + (PROJECT_SLUG || SHORT_CODE || 'default');
 
 let SPEC = null;
-let state = { step: 0, axes: {}, answers: {}, tags: {}, audioNotes: {}, sectionFiles: {} };
+let VISION = null;
+let HAS_VISION_TAB = false;
+let visionLoading = false;
+let vbDrawerTab = '';
+let vbZCounter = 10;
+let state = { step: 0, axes: {}, answers: {}, tags: {}, audioNotes: {}, sectionFiles: {}, visionBoard: [] };
+
 const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 let activeRec = null;
 let activeRecBtn = null;
@@ -140,11 +200,24 @@ function escHtml(s) {
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
+function safeUrl(u) {
+  const s = String(u || '').trim();
+  return /^https?:\/\//i.test(s) ? s : '';
+}
+
 function showInlineError(msg) {
   const b = document.getElementById('errBanner');
   if (!msg) { b.classList.add('hidden'); b.textContent = ''; return; }
   b.textContent = msg;
   b.classList.remove('hidden');
+}
+
+function getAllTabs() {
+  const list = (SPEC && SPEC.sections ? SPEC.sections.slice() : []);
+  if (HAS_VISION_TAB) {
+    list.push({ key: '__vision_board__', title: (list.length + 1) + ' · ויז\'ן בורד', isVision: true });
+  }
+  return list;
 }
 
 function updateLiveCounter() {
@@ -157,14 +230,22 @@ function updateLiveCounter() {
     const hasAud = Boolean((state.audioNotes[q.id] || []).length);
     if (hasTxt || hasTag || hasAud) filled++;
   });
-  document.getElementById('liveCounter').textContent = filled ? ('נענו ' + filled + '/' + total) : (total + ' שאלות · הכל רשות');
+  const vbCnt = (state.visionBoard || []).length;
+  const base = filled ? ('מולאו ' + filled + ' מתוך ' + total) : (total + ' שאלות · אין שדות חובה');
+  document.getElementById('liveCounter').textContent = vbCnt ? (base + ' · ' + vbCnt + ' בבורד') : base;
 }
 
 function persistDraft() {
   updateLiveCounter();
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ axes: state.axes, answers: state.answers, tags: state.tags }));
-    document.getElementById('saveStatus').textContent = 'טיוטה נשמרה · ' + new Date().toLocaleTimeString('he-IL', {hour:'2-digit', minute:'2-digit'});
+    const vbSafe = (state.visionBoard || []).filter(it => it.kind !== 'upload').map(it => ({
+      id: it.id, kind: it.kind, pick_id: it.pick_id || '', track: it.track || '',
+      lens_label: it.lens_label || '', title: it.title || '', director_note: it.director_note || '',
+      reaction: it.reaction || '', client_note: it.client_note || '', url: it.url || '',
+      x: it.x || 0, y: it.y || 0
+    }));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ axes: state.axes, answers: state.answers, tags: state.tags, visionBoard: vbSafe }));
+    document.getElementById('saveStatus').textContent = 'נשמר אוטומטית · ' + new Date().toLocaleTimeString('he-IL', {hour:'2-digit', minute:'2-digit'});
   } catch (e) {}
 }
 
@@ -180,23 +261,71 @@ async function apiPost(bodyObj) {
   return data;
 }
 
+function authFields() {
+  if (SHORT_CODE) return { short_code: SHORT_CODE, project_slug: PROJECT_SLUG };
+  return { project_slug: PROJECT_SLUG, token: CLIENT_TOKEN };
+}
+
+function authQuery(mode) {
+  return SHORT_CODE
+    ? ('?mode=' + mode + '&c=' + encodeURIComponent(SHORT_CODE))
+    : ('?mode=' + mode + '&p=' + encodeURIComponent(PROJECT_SLUG) + '&t=' + encodeURIComponent(CLIENT_TOKEN));
+}
+
+async function loadVisionBundle() {
+  if (VISION || visionLoading) return;
+  visionLoading = true;
+  try {
+    const res = await fetch(APPS_SCRIPT_API_URL + authQuery('vision'), { redirect: 'follow' });
+    const data = await res.json();
+    if (data && data.status === 'ok' && data.vision) {
+      VISION = data.vision;
+      if (!vbDrawerTab && VISION.tracks && VISION.tracks.length) vbDrawerTab = VISION.tracks[0].key;
+      // Re-hydrate image_data for restored curated picks from localStorage
+      const pickMap = {};
+      (VISION.picks || []).forEach(p => { pickMap[p.id] = p; });
+      (state.visionBoard || []).forEach(it => {
+        if (it.kind === 'curated' && it.pick_id && pickMap[it.pick_id]) {
+          it.image_data = pickMap[it.pick_id].image_data;
+        }
+      });
+    } else {
+      VISION = { tracks: [], picks: [], lenses: {}, pinterest_presets: [] };
+      vbDrawerTab = '__pinterest__';
+    }
+  } catch (e) {
+    VISION = { tracks: [], picks: [], lenses: {}, pinterest_presets: [] };
+    vbDrawerTab = '__pinterest__';
+  } finally {
+    visionLoading = false;
+    const tabs = getAllTabs();
+    if (tabs[state.step] && tabs[state.step].isVision) renderStep();
+  }
+}
+
 async function boot() {
-  if (!PROJECT_SLUG || !CLIENT_TOKEN || APPS_SCRIPT_API_URL.indexOf('https://') !== 0) {
-    document.getElementById('loadMsg').textContent = 'קישור לא תקין או שהמערכת טרם הוגדרה.';
+  const hasAuth = Boolean(SHORT_CODE || (PROJECT_SLUG && CLIENT_TOKEN));
+  if (!hasAuth || APPS_SCRIPT_API_URL.indexOf('https://') !== 0) {
+    document.getElementById('loadMsg').textContent = 'הקישור לא תקין או שכבר נסגר.';
     return;
   }
   try {
-    const url = APPS_SCRIPT_API_URL + '?mode=json&p=' + encodeURIComponent(PROJECT_SLUG) + '&t=' + encodeURIComponent(CLIENT_TOKEN);
-    const res = await fetch(url, { redirect: 'follow' });
+    const res = await fetch(APPS_SCRIPT_API_URL + authQuery('json'), { redirect: 'follow' });
     const data = await res.json();
     if (!data || data.status !== 'ok' || !data.spec) throw new Error('invalid_token');
     SPEC = data.spec;
+    if (data.project_slug) PROJECT_SLUG = data.project_slug;
+    else if (SPEC.project_slug) PROJECT_SLUG = SPEC.project_slug;
+    STORAGE_KEY = 'nd_cf_draft_' + PROJECT_SLUG;
+    HAS_VISION_TAB = Boolean(data.has_vision_board || (SPEC.features && SPEC.features.vision_board));
+
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
       if (saved) {
         state.axes = saved.axes || {}; state.answers = saved.answers || {}; state.tags = saved.tags || {};
-        if (Object.keys(state.answers).length || Object.keys(state.axes).length) {
-          document.getElementById('saveStatus').textContent = 'שוחזרה טיוטה קודמת';
+        state.visionBoard = Array.isArray(saved.visionBoard) ? saved.visionBoard : [];
+        if (Object.keys(state.answers).length || Object.keys(state.axes).length || state.visionBoard.length) {
+          document.getElementById('saveStatus').textContent = 'התשובות שכתבת קודם נשמרו';
         }
       }
     } catch (e) {}
@@ -225,27 +354,28 @@ async function boot() {
     document.getElementById('appWrap').classList.remove('hidden');
     updateLiveCounter();
     renderStep();
+    if (HAS_VISION_TAB) loadVisionBundle();
   } catch (err) {
-    document.getElementById('loadMsg').textContent = 'הקישור אינו תקף או שנסגר.';
+    document.getElementById('loadMsg').textContent = 'הקישור לא תקין או שכבר נסגר.';
   }
 }
 
 function stopActiveRecordings() {
   if (activeRec) { try { activeRec.stop(); } catch (e) {} activeRec = null; }
-  if (activeRecBtn) { activeRecBtn.classList.remove('recording'); activeRecBtn.textContent = 'דיבור לטקסט'; activeRecBtn = null; }
+  if (activeRecBtn) { activeRecBtn.classList.remove('recording'); activeRecBtn.textContent = 'הכתבה'; activeRecBtn = null; }
   if (activeMediaRec) { try { activeMediaRec.stop(); } catch (e) {} activeMediaRec = null; }
-  if (activeMediaBtn) { activeMediaBtn.classList.remove('recording'); activeMediaBtn.textContent = 'הקלט קול'; activeMediaBtn = null; }
+  if (activeMediaBtn) { activeMediaBtn.classList.remove('recording'); activeMediaBtn.textContent = 'הקלטה קולית'; activeMediaBtn = null; }
 }
 
 function toggleDictate(qid, btn) {
   showInlineError('');
-  if (!SpeechRec) { showInlineError('תמלול חי לא נתמך בדפדפן הזה — השתמש בכפתור "הקלט קול" שלידו.'); return; }
+  if (!SpeechRec) { showInlineError('הכתבה קולית לא נתמכת בדפדפן הזה — אפשר להשתמש ב"הקלטה קולית" שליד.'); return; }
   if (activeRec && activeRecBtn === btn) { stopActiveRecordings(); return; }
   stopActiveRecordings();
   const rec = new SpeechRec();
   rec.lang = 'he-IL'; rec.interimResults = false; rec.continuous = true;
   activeRec = rec; activeRecBtn = btn;
-  btn.classList.add('recording'); btn.textContent = 'מקשיב... (עצירה)';
+  btn.classList.add('recording'); btn.textContent = 'מקשיב... לחץ לעצירה';
   rec.onresult = (ev) => {
     let added = '';
     for (let i = ev.resultIndex; i < ev.results.length; i++) if (ev.results[i].isFinal) added += ev.results[i][0].transcript + ' ';
@@ -257,7 +387,7 @@ function toggleDictate(qid, btn) {
       persistDraft();
     }
   };
-  rec.onend = rec.onerror = () => { if (activeRec === rec) { activeRec = null; activeRecBtn = null; } btn.classList.remove('recording'); btn.textContent = 'דיבור לטקסט'; };
+  rec.onend = rec.onerror = () => { if (activeRec === rec) { activeRec = null; activeRecBtn = null; } btn.classList.remove('recording'); btn.textContent = 'הכתבה'; };
   rec.start();
 }
 
@@ -270,7 +400,7 @@ async function toggleAudioRecord(qid, btn) {
     const chunks = [];
     const mr = new MediaRecorder(stream);
     activeMediaRec = mr; activeMediaBtn = btn;
-    btn.classList.add('recording'); btn.textContent = 'מקליט... (עצירה)';
+    btn.classList.add('recording'); btn.textContent = 'מקליט... לחץ לעצירה';
     mr.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
     mr.onstop = () => {
       stream.getTracks().forEach(t => t.stop());
@@ -286,7 +416,25 @@ async function toggleAudioRecord(qid, btn) {
       reader.readAsDataURL(blob);
     };
     mr.start();
-  } catch (err) { showInlineError('לא ניתן לגשת למיקרופון — אשר גישה למיקרופון בדפדפן.'); }
+  } catch (err) { showInlineError('אין גישה למיקרופון — צריך לאשר מיקרופון בדפדפן.'); }
+}
+
+function resizeImageFile(file, maxSide, onDone) {
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const img = new Image();
+    img.onload = () => {
+      let w = img.width, h = img.height;
+      if (Math.max(w, h) > maxSide) { const r = maxSide / Math.max(w, h); w = Math.round(w * r); h = Math.round(h * r); }
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      const outUrl = c.toDataURL('image/jpeg', 0.82);
+      onDone(outUrl, Math.max(1, Math.round((outUrl.length * 0.75) / 1024)));
+    };
+    img.onerror = () => showInlineError('לא הצלחתי לקרוא את התמונה "' + (file.name || 'image') + '".');
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
 }
 
 function handleSectionFiles(secKey, files) {
@@ -298,56 +446,456 @@ function handleSectionFiles(secKey, files) {
 
   Array.from(files).slice(0, remaining).forEach(file => {
     const isImg = (file.type || '').startsWith('image/');
-    // Resize phone photos (even 48MP 8-12MB HEIC/JPEG) BEFORE enforcing the 5MB limit!
     if (!isImg && file.size > 5 * 1024 * 1024) {
-      showInlineError('הקובץ "' + file.name + '" גדול מ-5MB. לקבצים כבדים אפשר להדביק לינק לדרייב/דרופבוקס.');
+      showInlineError('הקובץ "' + file.name + '" גדול מ-5MB. לקבצים כבדים אפשר להדביק לינק לדרייב או דרופבוקס.');
       return;
     }
     if (isImg && file.size > 25 * 1024 * 1024) {
-      showInlineError('התמונה "' + file.name + '" כבדה מדי (>25MB).');
+      showInlineError('התמונה "' + file.name + '" כבדה מדי (מעל 25MB).');
       return;
     }
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      if (isImg) {
-        const img = new Image();
-        img.onload = () => {
-          const maxSide = 1400;
-          let w = img.width, h = img.height;
-          if (Math.max(w, h) > maxSide) { const r = maxSide / Math.max(w, h); w = Math.round(w * r); h = Math.round(h * r); }
-          const c = document.createElement('canvas'); c.width = w; c.height = h;
-          c.getContext('2d').drawImage(img, 0, 0, w, h);
-          const outUrl = c.toDataURL('image/jpeg', 0.82);
-          cur.push({ section_key: secKey, name: file.name, type: 'image/jpeg', sizeKb: Math.max(1, Math.round((outUrl.length * 0.75) / 1024)), dataUrl: outUrl });
-          renderStep();
-        };
-        img.onerror = () => { showInlineError('לא ניתן לקרוא את התמונה "' + file.name + '".'); };
-        img.src = e.target.result;
-      } else {
+    if (isImg) {
+      resizeImageFile(file, 1400, (outUrl, kb) => {
+        cur.push({ section_key: secKey, name: file.name, type: 'image/jpeg', sizeKb: kb, dataUrl: outUrl });
+        renderStep();
+      });
+    } else {
+      const reader = new FileReader();
+      reader.onload = (e) => {
         cur.push({ section_key: secKey, name: file.name, type: file.type || 'application/octet-stream', sizeKb: Math.max(1, Math.round(file.size / 1024)), dataUrl: e.target.result });
         renderStep();
-      }
-    };
-    reader.readAsDataURL(file);
+      };
+      reader.readAsDataURL(file);
+    }
   });
 }
 
-function goStep(idx) { stopActiveRecordings(); state.step = Math.max(0, Math.min(SPEC.sections.length - 1, idx)); renderStep(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+/* ---------- Vision Board Actions ---------- */
+function nextVbPos() {
+  const n = state.visionBoard.length;
+  const col = n % 3;
+  const row = Math.floor(n / 3);
+  return { x: 18 + col * 228 + (row % 2) * 10, y: 18 + row * 255 };
+}
+
+function addCuratedToBoard(pickId) {
+  if (!VISION || !VISION.picks) return;
+  const existing = state.visionBoard.find(it => it.kind === 'curated' && it.pick_id === pickId);
+  if (existing) {
+    existing.z = ++vbZCounter;
+    renderVisionStep();
+    return;
+  }
+  const pk = VISION.picks.find(p => p.id === pickId);
+  if (!pk) return;
+  const pos = nextVbPos();
+  const lensObj = (VISION.lenses && VISION.lenses[pk.lens]) || {};
+  state.visionBoard.push({
+    id: 'vb_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    kind: 'curated',
+    pick_id: pk.id,
+    track: pk.track,
+    lens_label: lensObj.label_he || pk.lens,
+    title: pk.title_he,
+    director_note: pk.director_note_he,
+    image_data: pk.image_data,
+    reaction: 'like',
+    client_note: '',
+    x: pos.x,
+    y: pos.y,
+    z: ++vbZCounter
+  });
+  persistDraft();
+  renderVisionStep();
+}
+
+function addLinkToBoard(rawUrl, customNote) {
+  showInlineError('');
+  const clean = safeUrl(rawUrl);
+  if (!clean) { showInlineError('נא להדביק לינק תקין שמתחיל ב-https://'); return; }
+  const isPin = /pinterest\.|pin\.it/i.test(clean);
+  const isImgUrl = /\.(?:png|jpe?g|webp|gif)(?:\?.*)?$/i.test(clean);
+  const pos = nextVbPos();
+  state.visionBoard.push({
+    id: 'vb_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    kind: isPin ? 'pinterest' : 'link',
+    lens_label: isPin ? 'פינטרסט' : 'קישור השראה',
+    title: isPin ? 'השראה מפינטרסט' : clean.replace(/^https?:\/\/(www\.)?/, '').slice(0, 44),
+    url: clean,
+    image_data: isImgUrl ? clean : '',
+    reaction: 'like',
+    client_note: String(customNote || '').trim(),
+    x: pos.x,
+    y: pos.y,
+    z: ++vbZCounter
+  });
+  persistDraft();
+  renderVisionStep();
+}
+
+function addNoteToBoard() {
+  const pos = nextVbPos();
+  state.visionBoard.push({
+    id: 'vb_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    kind: 'note',
+    lens_label: 'פתק חופשי',
+    title: 'מחשבה / כיוון',
+    reaction: '',
+    client_note: '',
+    x: pos.x,
+    y: pos.y,
+    z: ++vbZCounter
+  });
+  persistDraft();
+  renderVisionStep();
+}
+
+function handleVisionUpload(files) {
+  showInlineError('');
+  Array.from(files || []).slice(0, 8).forEach(file => {
+    if (!(file.type || '').startsWith('image/')) {
+      showInlineError('לוויז\'ן בורד אפשר להעלות תמונות (או להדביק לינקים).');
+      return;
+    }
+    if (file.size > 25 * 1024 * 1024) {
+      showInlineError('התמונה "' + file.name + '" כבדה מדי (מעל 25MB).');
+      return;
+    }
+    resizeImageFile(file, 1200, (outUrl) => {
+      const pos = nextVbPos();
+      state.visionBoard.push({
+        id: 'vb_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        kind: 'upload',
+        lens_label: 'התמונה שלך',
+        title: file.name || 'תמונה שהודבקה',
+        image_data: outUrl,
+        reaction: 'like',
+        client_note: '',
+        x: pos.x,
+        y: pos.y,
+        z: ++vbZCounter
+      });
+      updateLiveCounter();
+      renderVisionStep();
+    });
+  });
+}
+
+function setVbReaction(id, react) {
+  const it = state.visionBoard.find(x => x.id === id);
+  if (!it) return;
+  it.reaction = (it.reaction === react) ? '' : react;
+  persistDraft();
+  renderVisionStep();
+}
+
+function removeVbItem(id) {
+  state.visionBoard = state.visionBoard.filter(x => x.id !== id);
+  persistDraft();
+  renderVisionStep();
+}
+
+function autoArrangeBoard() {
+  const canvas = document.getElementById('vbCanvas');
+  const cw = (canvas && canvas.clientWidth) ? canvas.clientWidth : 680;
+  const cardW = cw < 520 ? 186 : 216;
+  const cols = Math.max(1, Math.floor((cw - 20) / (cardW + 14)));
+  state.visionBoard.forEach((it, idx) => {
+    const c = idx % cols;
+    const r = Math.floor(idx / cols);
+    it.x = 14 + c * (cardW + 14);
+    it.y = 14 + r * 265;
+  });
+  persistDraft();
+  renderVisionStep();
+}
+
+function openPinterestSearch(query) {
+  const q = String(query || '').trim();
+  if (!q) return;
+  const url = 'https://www.pinterest.com/search/pins/?q=' + encodeURIComponent(q);
+  window.open(url, 'nd_pinterest_helper', 'width=560,height=820,noopener,noreferrer');
+}
+
+function openLightbox(imgSrc, title, lens, note) {
+  const lb = document.getElementById('lightbox');
+  lb.innerHTML = '<div class="lightbox-inner">' +
+    (imgSrc ? '<img src="' + escHtml(imgSrc) + '" alt="' + escHtml(title) + '" />' : '') +
+    (lens ? '<div style="margin-bottom:6px;"><span class="vb-lens">' + escHtml(lens) + '</span></div>' : '') +
+    '<div style="font-size:17px;font-weight:700;margin-bottom:6px;">' + escHtml(title) + '</div>' +
+    (note ? '<div style="font-size:13px;color:var(--text-2);margin-bottom:14px;">' + escHtml(note) + '</div>' : '') +
+    '<button type="button" class="btn-quiet" id="closeLbBtn">סגור</button></div>';
+  lb.classList.remove('hidden');
+  document.getElementById('closeLbBtn').onclick = () => lb.classList.add('hidden');
+  lb.onclick = (e) => { if (e.target === lb) lb.classList.add('hidden'); };
+}
+
+function wireVbDragging(canvas) {
+  canvas.querySelectorAll('.vb-card').forEach(cardEl => {
+    const id = cardEl.dataset.vbid;
+    const handle = cardEl.querySelector('.vb-card-bar');
+    if (!handle) return;
+    handle.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      e.preventDefault();
+      handle.setPointerCapture(e.pointerId);
+      const it = state.visionBoard.find(x => x.id === id);
+      if (!it) return;
+      it.z = ++vbZCounter;
+      cardEl.style.zIndex = it.z;
+      const startX = e.clientX, startY = e.clientY;
+      const origX = it.x || 0, origY = it.y || 0;
+      const maxX = Math.max(10, canvas.clientWidth - cardEl.offsetWidth - 8);
+      const onMove = (ev) => {
+        const nx = Math.max(8, Math.min(maxX, origX + (ev.clientX - startX)));
+        const ny = Math.max(8, origY + (ev.clientY - startY));
+        it.x = Math.round(nx); it.y = Math.round(ny);
+        cardEl.style.left = it.x + 'px';
+        cardEl.style.top = it.y + 'px';
+        if (it.y + cardEl.offsetHeight + 40 > canvas.offsetHeight) {
+          canvas.style.minHeight = (it.y + cardEl.offsetHeight + 60) + 'px';
+        }
+      };
+      const onUp = () => {
+        handle.removeEventListener('pointermove', onMove);
+        handle.removeEventListener('pointerup', onUp);
+        persistDraft();
+      };
+      handle.addEventListener('pointermove', onMove);
+      handle.addEventListener('pointerup', onUp);
+    });
+  });
+}
+
+function renderVisionStep() {
+  const mount = document.getElementById('stepMount');
+  const tracks = (VISION && VISION.tracks) || [];
+  if (!vbDrawerTab) vbDrawerTab = tracks.length ? tracks[0].key : '__pinterest__';
+
+  const onBoardIds = {};
+  state.visionBoard.forEach(it => { if (it.kind === 'curated' && it.pick_id) onBoardIds[it.pick_id] = true; });
+
+  // Build Side Drawer HTML
+  let tabsHtml = tracks.map(t => {
+    const cnt = (VISION.picks || []).filter(p => p.track === t.key).length;
+    return '<button type="button" class="vb-tab ' + (vbDrawerTab === t.key ? 'active' : '') + '" data-vbtab="' + escHtml(t.key) + '">' + escHtml(t.title_he) + ' (' + cnt + ')</button>';
+  }).join('');
+  tabsHtml += '<button type="button" class="vb-tab ' + (vbDrawerTab === '__pinterest__' ? 'active' : '') + '" data-vbtab="__pinterest__">פינטרסט וחיפוש</button>';
+
+  let drawerBody = '';
+  if (visionLoading) {
+    drawerBody = '<div style="padding:28px;text-align:center;color:var(--muted);font-size:13px;">טוען את לוח ההשראות...</div>';
+  } else if (vbDrawerTab === '__pinterest__') {
+    const presets = (VISION && VISION.pinterest_presets) || [];
+    const presetHtml = presets.map(pr =>
+      '<button type="button" class="btn-quiet" data-pinq="' + escHtml(pr.query) + '">' + escHtml(pr.label) + '</button>'
+    ).join('');
+    drawerBody =
+      '<div style="font-size:13px;color:var(--text-2);margin-bottom:8px;">חפש השראה בפינטרסט בחלון צדדי, העתק תמונה או לינק — והדבק כאן (או לחץ Ctrl+V).</div>' +
+      '<div style="display:flex;gap:6px;margin-bottom:8px;"><input type="text" id="pinSearchInput" placeholder="מילת חיפוש בפינטרסט..." style="padding:8px 10px;font-size:13px;" /><button type="button" class="btn-primary" id="pinSearchBtn" style="padding:8px 12px;font-size:12px;white-space:nowrap;">חפש</button></div>' +
+      (presetHtml ? '<div style="font-size:11px;color:var(--muted);">קיצורי חיפוש מהירים:</div><div class="vb-presets">' + presetHtml + '</div>' : '') +
+      '<div style="border-top:1px solid var(--border);padding-top:12px;margin-top:8px;">' +
+        '<div style="font-size:12px;font-weight:600;margin-bottom:6px;">הדבק לינק מפינטרסט או מתמונה:</div>' +
+        '<input type="text" id="pinSideUrl" placeholder="https://pinterest.com/pin/..." style="padding:8px 10px;font-size:12px;margin-bottom:6px;" dir="ltr" />' +
+        '<input type="text" id="pinSideNote" placeholder="מה תפס אותך כאן? (לא חובה)" style="padding:8px 10px;font-size:12px;margin-bottom:8px;" />' +
+        '<button type="button" class="btn-quiet active" id="pinSideAddBtn" style="width:100%;padding:8px;">הוסף לוויז\'ן בורד</button>' +
+      '</div>';
+  } else {
+    const picks = ((VISION && VISION.picks) || []).filter(p => p.track === vbDrawerTab);
+    const lenses = (VISION && VISION.lenses) || {};
+    drawerBody = '<div class="vb-tray">' + picks.map(pk => {
+      const lLabel = (lenses[pk.lens] && lenses[pk.lens].label_he) || pk.lens;
+      const added = Boolean(onBoardIds[pk.id]);
+      return '<div class="vb-pick' + (added ? ' on-board' : '') + '">' +
+        '<img class="vb-pick-img" src="' + escHtml(pk.image_data) + '" alt="' + escHtml(pk.title_he) + '" data-lb-pick="' + escHtml(pk.id) + '" />' +
+        '<div class="vb-pick-body">' +
+          '<span class="vb-lens">' + escHtml(lLabel) + '</span>' +
+          '<div class="vb-pick-title">' + escHtml(pk.title_he) + '</div>' +
+          '<div class="vb-pick-note">' + escHtml(pk.director_note_he) + '</div>' +
+          '<button type="button" class="btn-quiet ' + (added ? 'like-on' : '') + '" data-addpick="' + escHtml(pk.id) + '" style="margin-top:4px;">' + (added ? 'בבורד ✓' : '+ הוסף לבורד') + '</button>' +
+        '</div></div>';
+    }).join('') + '</div>';
+  }
+
+  // Build Free-Flowing Canvas Cards
+  let maxBottom = 560;
+  const cardsHtml = state.visionBoard.map(it => {
+    const y = Math.max(8, it.y || 14);
+    const x = Math.max(8, it.x || 14);
+    if (y + 300 > maxBottom) maxBottom = y + 320;
+    const rCls = it.reaction === 'like' ? ' like' : (it.reaction === 'dislike' ? ' dislike' : '');
+    let mediaHtml = '';
+    if (it.image_data) {
+      mediaHtml = '<img class="vb-card-img" src="' + escHtml(it.image_data) + '" alt="' + escHtml(it.title) + '" data-lb-card="' + escHtml(it.id) + '" />';
+    } else if (it.url) {
+      mediaHtml = '<div class="vb-pin-box"><a href="' + escHtml(it.url) + '" target="_blank" rel="noopener">' + escHtml(it.url) + '</a></div>';
+    }
+    return '<div class="vb-card' + rCls + '" data-vbid="' + escHtml(it.id) + '" style="left:' + x + 'px;top:' + y + 'px;z-index:' + (it.z || 10) + ';">' +
+      '<div class="vb-card-bar"><span class="vb-lens">' + escHtml(it.lens_label || '') + '</span><button type="button" class="btn-quiet" data-vbdel="' + escHtml(it.id) + '" style="padding:1px 7px;">×</button></div>' +
+      mediaHtml +
+      '<div class="vb-card-body">' +
+        '<div class="vb-card-title">' + escHtml(it.title) + '</div>' +
+        (it.director_note ? '<div class="vb-card-dnote">' + escHtml(it.director_note) + '</div>' : '') +
+        '<div class="vb-card-actions">' +
+          '<button type="button" class="btn-quiet ' + (it.reaction === 'like' ? 'like-on' : '') + '" data-vbreact="' + escHtml(it.id) + '" data-val="like">אהבתי</button>' +
+          '<button type="button" class="btn-quiet ' + (it.reaction === 'dislike' ? 'dislike-on' : '') + '" data-vbreact="' + escHtml(it.id) + '" data-val="dislike">לא הכיוון</button>' +
+        '</div>' +
+        '<textarea class="vb-card-note" rows="2" data-vbnote="' + escHtml(it.id) + '" placeholder="הערה קצרה (למשל: אהבתי את הצבע, פחות את הפונט)...">' + escHtml(it.client_note || '') + '</textarea>' +
+      '</div></div>';
+  }).join('');
+
+  mount.innerHTML =
+    '<div class="card" style="margin-bottom:14px;">' +
+      '<h2>ויז\'ן בורד חופשי (לא חובה)</h2>' +
+      '<p class="card-sub" style="margin-bottom:0;">' + escHtml((VISION && VISION.intro_he) || 'בחר מהכיוונים בצד, העלה תמונות או הדבק לינקים מפינטרסט — גרור וסדר חופשי על הבורד.') + '</p>' +
+    '</div>' +
+    '<div class="vb-layout">' +
+      '<aside class="vb-drawer">' +
+        '<div style="font-size:13px;font-weight:700;margin-bottom:8px;">הבחירות שלנו + פינטרסט</div>' +
+        '<div class="vb-tabs">' + tabsHtml + '</div>' +
+        drawerBody +
+      '</aside>' +
+      '<section class="vb-canvas-panel">' +
+        '<div class="vb-toolbar">' +
+          '<div class="tool-group">' +
+            '<label class="btn-quiet" style="cursor:pointer;">+ העלה תמונה<input type="file" id="vbFileInp" multiple accept="image/*" style="display:none;" /></label>' +
+            '<button type="button" class="btn-quiet" id="vbToggleLinkBtn">+ הדבק לינק</button>' +
+            '<button type="button" class="btn-quiet" id="vbAddNoteBtn">+ פתק טקסט</button>' +
+          '</div>' +
+          '<div class="tool-group">' +
+            '<span class="status-line">טיפ: אפשר גם Ctrl+V לתמונה מפינטרסט</span>' +
+            '<button type="button" class="btn-quiet" id="vbArrangeBtn">סדר ברשת</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="vb-link-bar hidden" id="vbLinkBar">' +
+          '<input type="text" id="vbQuickUrl" placeholder="https://pinterest.com/pin/... או קישור לתמונה" dir="ltr" style="flex:2;min-width:190px;padding:7px 10px;font-size:12px;" />' +
+          '<input type="text" id="vbQuickNote" placeholder="הערה קצרה (לא חובה)" style="flex:1;min-width:140px;padding:7px 10px;font-size:12px;" />' +
+          '<button type="button" class="btn-primary" id="vbQuickAddBtn" style="padding:7px 14px;font-size:12px;">הוסף</button>' +
+        '</div>' +
+        '<div class="vb-canvas" id="vbCanvas" style="min-height:' + maxBottom + 'px;">' +
+          (state.visionBoard.length ? cardsHtml : '<div class="vb-empty"><strong>הבורד שלך פתוח ומוכן</strong><span style="margin-top:6px;">לחץ "+ הוסף לבורד" על כרטיסים מהצד, העלה תמונות או הדבק לינק מפינטרסט — ואז גרור וסדר איך שמרגיש לך נכון.</span></div>') +
+        '</div>' +
+      '</section>' +
+    '</div>';
+
+  // Wire Side Drawer controls
+  mount.querySelectorAll('[data-vbtab]').forEach(el => {
+    el.addEventListener('click', () => { vbDrawerTab = el.dataset.vbtab; renderVisionStep(); });
+  });
+  mount.querySelectorAll('[data-addpick]').forEach(el => {
+    el.addEventListener('click', () => addCuratedToBoard(el.dataset.addpick));
+  });
+  mount.querySelectorAll('[data-lb-pick]').forEach(el => {
+    el.addEventListener('click', () => {
+      const pk = (VISION.picks || []).find(p => p.id === el.dataset.lbPick);
+      if (pk) openLightbox(pk.image_data, pk.title_he, (VISION.lenses && VISION.lenses[pk.lens] && VISION.lenses[pk.lens].label_he) || pk.lens, pk.director_note_he);
+    });
+  });
+  mount.querySelectorAll('[data-pinq]').forEach(el => {
+    el.addEventListener('click', () => openPinterestSearch(el.dataset.pinq));
+  });
+  const pinBtn = document.getElementById('pinSearchBtn');
+  if (pinBtn) {
+    pinBtn.onclick = () => openPinterestSearch(document.getElementById('pinSearchInput').value);
+  }
+  const pinAdd = document.getElementById('pinSideAddBtn');
+  if (pinAdd) {
+    pinAdd.onclick = () => addLinkToBoard(document.getElementById('pinSideUrl').value, document.getElementById('pinSideNote').value);
+  }
+
+  // Wire Canvas Toolbar & Cards
+  document.getElementById('vbFileInp').onchange = (e) => handleVisionUpload(e.target.files);
+  document.getElementById('vbToggleLinkBtn').onclick = () => document.getElementById('vbLinkBar').classList.toggle('hidden');
+  document.getElementById('vbQuickAddBtn').onclick = () => addLinkToBoard(document.getElementById('vbQuickUrl').value, document.getElementById('vbQuickNote').value);
+  document.getElementById('vbAddNoteBtn').onclick = addNoteToBoard;
+  document.getElementById('vbArrangeBtn').onclick = autoArrangeBoard;
+
+  mount.querySelectorAll('[data-vbdel]').forEach(el => {
+    el.addEventListener('click', () => removeVbItem(el.dataset.vbdel));
+  });
+  mount.querySelectorAll('[data-vbreact]').forEach(el => {
+    el.addEventListener('click', () => setVbReaction(el.dataset.vbreact, el.dataset.val));
+  });
+  mount.querySelectorAll('[data-vbnote]').forEach(el => {
+    el.addEventListener('input', () => {
+      const it = state.visionBoard.find(x => x.id === el.dataset.vbnote);
+      if (it) { it.client_note = el.value; persistDraft(); }
+    });
+  });
+  mount.querySelectorAll('[data-lb-card]').forEach(el => {
+    el.addEventListener('click', () => {
+      const it = state.visionBoard.find(x => x.id === el.dataset.lbCard);
+      if (it) openLightbox(it.image_data, it.title, it.lens_label, it.director_note || it.client_note);
+    });
+  });
+
+  const canvas = document.getElementById('vbCanvas');
+  if (canvas) {
+    canvas.addEventListener('dragover', (e) => e.preventDefault());
+    canvas.addEventListener('drop', (e) => {
+      e.preventDefault();
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) handleVisionUpload(e.dataTransfer.files);
+    });
+    wireVbDragging(canvas);
+  }
+}
+
+/* Global Ctrl+V paste support on Vision Board tab */
+document.addEventListener('paste', (e) => {
+  const tabs = getAllTabs();
+  if (!tabs[state.step] || !tabs[state.step].isVision) return;
+  const activeTag = document.activeElement ? document.activeElement.tagName : '';
+  const items = (e.clipboardData && e.clipboardData.items) || [];
+  for (let i = 0; i < items.length; i++) {
+    if (items[i].type && items[i].type.indexOf('image/') === 0) {
+      const f = items[i].getAsFile();
+      if (f) { e.preventDefault(); handleVisionUpload([f]); return; }
+    }
+  }
+  if (activeTag !== 'INPUT' && activeTag !== 'TEXTAREA') {
+    const txt = (e.clipboardData && e.clipboardData.getData('text')) || '';
+    if (safeUrl(txt)) { e.preventDefault(); addLinkToBoard(txt, ''); }
+  }
+});
+
+function goStep(idx) {
+  stopActiveRecordings();
+  const tabs = getAllTabs();
+  state.step = Math.max(0, Math.min(tabs.length - 1, idx));
+  renderStep();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 function setAxis(aid, val) { state.axes[aid] = (state.axes[aid] === val) ? null : val; persistDraft(); renderStep(); }
 function toggleTag(qid, tag) { state.tags[qid] = (state.tags[qid] === tag) ? null : tag; persistDraft(); renderStep(); }
 function removeAudio(qid, idx) { state.audioNotes[qid].splice(idx, 1); updateLiveCounter(); renderStep(); }
 function removeSectionFile(secKey, idx) { state.sectionFiles[secKey].splice(idx, 1); renderStep(); }
 
 function renderStep() {
-  document.getElementById('progFill').style.width = Math.round(((state.step + 1) / SPEC.sections.length) * 100) + '%';
-  document.getElementById('stepsBar').innerHTML = SPEC.sections.map((s, idx) =>
+  const tabs = getAllTabs();
+  document.getElementById('progFill').style.width = Math.round(((state.step + 1) / tabs.length) * 100) + '%';
+  document.getElementById('stepsBar').innerHTML = tabs.map((s, idx) =>
     '<button type="button" class="step-tab ' + (idx === state.step ? 'active' : '') + '" onclick="goStep(' + idx + ')">' + escHtml(s.title) + '</button>'
   ).join('');
-  const sec = SPEC.sections[state.step];
+
+  const curTab = tabs[state.step];
+  document.body.classList.toggle('vb-wide', Boolean(curTab && curTab.isVision));
+
+  document.getElementById('prevBtn').style.visibility = state.step === 0 ? 'hidden' : 'visible';
+  const isLast = state.step === tabs.length - 1;
+  document.getElementById('nextBtn').classList.toggle('hidden', isLast);
+  document.getElementById('submitBtn').classList.toggle('hidden', !isLast);
+
+  if (curTab && curTab.isVision) {
+    if (!VISION && !visionLoading) loadVisionBundle();
+    renderVisionStep();
+    return;
+  }
+
+  const sec = curTab;
   let html = '';
 
   if (state.step === 0 && SPEC.calibration_axes && SPEC.calibration_axes.length) {
-    html += '<section class="card"><h2>אווירה בקליק (רשות)</h2><p class="card-sub">איפה הפרויקט יושב על כל ציר? אפשר גם לדלג.</p>';
+    html += '<section class="card"><h2>כיוון כללי (לא חובה)</h2><p class="card-sub">סמן איפה הפרויקט נמצא בין שני הצדדים — אפשר גם לדלג.</p>';
     SPEC.calibration_axes.forEach(ax => {
       const cur = state.axes[ax.id];
       let dots = '';
@@ -360,7 +908,7 @@ function renderStep() {
   const secQs = SPEC.questions.filter(q => q.section_key === sec.key);
   let baseNum = 1;
   for (let i = 0; i < state.step; i++) baseNum += SPEC.questions.filter(q => q.section_key === SPEC.sections[i].key).length;
-  const quickTags = (SPEC.features && SPEC.features.quick_tags) || ['חופש שלך', 'עוד לא סגור'];
+  const quickTags = (SPEC.features && SPEC.features.quick_tags) || ['יד חופשית', 'עוד לא סגור'];
 
   html += '<section class="card"><h2>' + escHtml(sec.title) + '</h2>' + (sec.description ? '<p class="card-sub">' + escHtml(sec.description) + '</p>' : '');
   secQs.forEach((q, idx) => {
@@ -370,12 +918,12 @@ function renderStep() {
     const isAnswered = Boolean(val.trim() || activeTag || (state.audioNotes[q.id] || []).length);
     const safeQid = escHtml(q.id);
     const inp = q.type === 'short_text'
-      ? '<input type="text" data-qid="' + safeQid + '" value="' + escHtml(val) + '" placeholder="תשובה קצרה..." />'
-      : '<textarea rows="3" data-qid="' + safeQid + '" placeholder="תשובה חופשית...">' + escHtml(val) + '</textarea>';
+      ? '<input type="text" data-qid="' + safeQid + '" value="' + escHtml(val) + '" placeholder="כתוב כאן..." />'
+      : '<textarea rows="3" data-qid="' + safeQid + '" placeholder="כתוב כאן...">' + escHtml(val) + '</textarea>';
     const tagBtns = quickTags.map(t =>
       '<button type="button" class="btn-quiet ' + (activeTag === t ? 'active' : '') + '" data-tag-q="' + safeQid + '" data-tag-v="' + escHtml(t) + '">' + escHtml(t) + '</button>'
     ).join('');
-    const voiceBtns = '<button type="button" class="btn-quiet" onclick="toggleDictate(\'' + safeQid + '\', this)">דיבור לטקסט</button><button type="button" class="btn-quiet" onclick="toggleAudioRecord(\'' + safeQid + '\', this)">הקלט קול</button>';
+    const voiceBtns = '<button type="button" class="btn-quiet" onclick="toggleDictate(\'' + safeQid + '\', this)">הכתבה</button><button type="button" class="btn-quiet" onclick="toggleAudioRecord(\'' + safeQid + '\', this)">הקלטה קולית</button>';
     const audios = (state.audioNotes[q.id] || []).map((a, ai) =>
       '<div class="audio-item"><audio controls src="' + escHtml(a.url) + '"></audio><button type="button" class="btn-quiet" onclick="removeAudio(\'' + safeQid + '\',' + ai + ')">מחק</button></div>'
     ).join('');
@@ -390,7 +938,7 @@ function renderStep() {
         ? '<div class="img-thumb"><img src="' + escHtml(f.dataUrl) + '" alt="' + escHtml(f.name) + '" /><button type="button" onclick="removeSectionFile(\'' + escHtml(sec.key) + '\',' + fi + ')">×</button></div>'
         : '<div class="file-chip"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;">' + escHtml(f.name) + ' (' + f.sizeKb + 'KB)</span><button type="button" class="btn-quiet" onclick="removeSectionFile(\'' + escHtml(sec.key) + '\',' + fi + ')">×</button></div>';
     }).join('');
-    html += '<div class="drop-zone" id="dropZone" data-sec="' + escHtml(sec.key) + '"><div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;"><div><div style="font-size:14px;font-weight:600;">קבצים ותמונות לחלק הזה (אופציונלי)</div><div style="font-size:12px;color:var(--muted);">אפשר לבחור מהטלפון או לגרור לכאן — תמונות, PDF, מסמכים או סאונד (עד 5 קבצים)</div></div><label class="btn-quiet" style="cursor:pointer;">צרף קבצים<input type="file" multiple accept="image/*,.pdf,.doc,.docx,.txt,.svg,.ai,.eps,audio/*" style="display:none;" onchange="handleSectionFiles(\'' + escHtml(sec.key) + '\', this.files)" /></label></div>' + (thumbs ? '<div class="img-thumbs">' + thumbs + '</div>' : '') + '</div>';
+    html += '<div class="drop-zone" id="dropZone" data-sec="' + escHtml(sec.key) + '"><div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;"><div><div style="font-size:14px;font-weight:600;">תמונות וקבצים לחלק הזה (לא חובה)</div><div style="font-size:12px;color:var(--muted);">אפשר לבחור מהמכשיר או לגרור לכאן — תמונות, PDF, מסמכים או אודיו (עד 5 קבצים)</div></div><label class="btn-quiet" style="cursor:pointer;">הוסף קבצים<input type="file" multiple accept="image/*,.pdf,.doc,.docx,.txt,.svg,.ai,.eps,audio/*" style="display:none;" onchange="handleSectionFiles(\'' + escHtml(sec.key) + '\', this.files)" /></label></div>' + (thumbs ? '<div class="img-thumbs">' + thumbs + '</div>' : '') + '</div>';
   }
   html += '</section>';
 
@@ -428,11 +976,6 @@ function renderStep() {
       }
     });
   }
-
-  document.getElementById('prevBtn').style.visibility = state.step === 0 ? 'hidden' : 'visible';
-  const isLast = state.step === SPEC.sections.length - 1;
-  document.getElementById('nextBtn').classList.toggle('hidden', isLast);
-  document.getElementById('submitBtn').classList.toggle('hidden', !isLast);
 }
 
 document.getElementById('prevBtn').onclick = () => goStep(state.step - 1);
@@ -441,7 +984,7 @@ document.getElementById('editAgainBtn').onclick = () => {
   document.getElementById('doneWrap').classList.add('hidden');
   document.getElementById('appWrap').classList.remove('hidden');
   const btn = document.getElementById('submitBtn');
-  btn.disabled = false; btn.textContent = 'שליחת התשובות';
+  btn.disabled = false; btn.textContent = 'שלח בריף';
 };
 document.getElementById('submitBtn').onclick = async () => {
   stopActiveRecordings();
@@ -458,43 +1001,62 @@ document.getElementById('submitBtn').onclick = async () => {
     Object.keys(state.sectionFiles).forEach(sk => {
       (state.sectionFiles[sk] || []).forEach(f => queue.push({ kind: 'attachment', section_key: sk, name: f.name, dataUrl: f.dataUrl, label: f.name }));
     });
+    (state.visionBoard || []).forEach(vb => {
+      if (vb.kind === 'upload' && vb.image_data && vb.image_data.indexOf('data:image/') === 0 && !vb.drive_url) {
+        queue.push({ kind: 'vision', vbId: vb.id, name: vb.title || 'vision.jpg', dataUrl: vb.image_data, label: vb.title || 'תמונת השראה' });
+      }
+    });
+
     const uploadedVoices = [];
     const uploadedAttachments = [];
+    const uploadedVisionMap = {};
+    const auth = authFields();
     for (let i = 0; i < queue.length; i++) {
       btn.textContent = 'מעלה ' + (i + 1) + '/' + queue.length + '...';
       statusEl.textContent = 'מעלה: ' + queue[i].label;
-      const up = await apiPost({
-        action: 'upload_file', project_slug: PROJECT_SLUG, token: CLIENT_TOKEN,
+      const up = await apiPost(Object.assign({
+        action: 'upload_file',
         kind: queue[i].kind, section_key: queue[i].section_key || '', qid: queue[i].qid || '',
         name: queue[i].name || '', dataUrl: queue[i].dataUrl
-      });
+      }, auth));
       if (up.file.kind === 'voice') uploadedVoices.push(up.file);
+      else if (up.file.kind === 'vision') uploadedVisionMap[queue[i].vbId] = up.file.url;
       else uploadedAttachments.push(up.file);
     }
 
+    const vbPayload = (state.visionBoard || []).map(it => ({
+      id: it.id, kind: it.kind, pick_id: it.pick_id || '', track: it.track || '',
+      lens_label: it.lens_label || '', title: it.title || '', director_note: it.director_note || '',
+      reaction: it.reaction || '', client_note: it.client_note || '',
+      url: it.url || '', drive_url: uploadedVisionMap[it.id] || it.drive_url || '',
+      x: it.x || 0, y: it.y || 0
+    }));
+
     btn.textContent = 'שומר בריף...';
-    const res = await apiPost({
+    const res = await apiPost(Object.assign({
       action: 'submit_brief',
       source: 'hosted_web_form',
-      project_slug: PROJECT_SLUG,
-      token: CLIENT_TOKEN,
       axes: state.axes,
       answers: state.answers,
       tags: state.tags,
       uploaded_voices: uploadedVoices,
-      uploaded_attachments: uploadedAttachments
-    });
+      uploaded_attachments: uploadedAttachments,
+      vision_board: vbPayload
+    }, auth));
     try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
     const ansCount = SPEC.questions.filter(q => String(state.answers[q.id] || '').trim() || state.tags[q.id] || (state.audioNotes[q.id] || []).length).length;
-    const filesCount = uploadedVoices.length + uploadedAttachments.length;
+    const filesCount = uploadedVoices.length + uploadedAttachments.length + Object.keys(uploadedVisionMap).length;
     document.getElementById('appWrap').classList.add('hidden');
     document.getElementById('doneWrap').classList.remove('hidden');
-    document.getElementById('doneMsg').textContent = (res && res.message) || 'התשובות נשמרו, תודה.';
-    document.getElementById('doneSub').textContent = 'נשמרו ' + ansCount + ' תשובות' + (filesCount ? (' ו-' + filesCount + ' קבצים/הקלטות') : '') + '.';
+    document.getElementById('doneMsg').textContent = (res && res.message) || 'הבריף נשלח ונשמר, תודה.';
+    document.getElementById('doneSub').textContent =
+      'נשמרו ' + ansCount + ' תשובות' +
+      (vbPayload.length ? (' · ' + vbPayload.length + ' פריטים בוויז\'ן בורד') : '') +
+      (filesCount ? (' · ' + filesCount + ' קבצים והקלטות') : '') + '.';
   } catch (err) {
     btn.disabled = false;
-    btn.textContent = 'שליחת התשובות';
-    showInlineError('שגיאה בשליחה (הטיוטה שלך שמורה — אפשר לנסות שוב): ' + (err && err.message ? err.message : err));
+    btn.textContent = 'שלח בריף';
+    showInlineError('משהו השתבש בשליחה (מה שכתבת עדיין שמור כאן — אפשר לנסות שוב): ' + (err && err.message ? err.message : err));
   }
 };
 

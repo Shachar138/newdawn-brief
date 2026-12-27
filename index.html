@@ -472,10 +472,14 @@ function handleSectionFiles(secKey, files) {
 
 /* ---------- Vision Board Actions ---------- */
 function nextVbPos() {
+  const canvas = document.getElementById('vbCanvas');
+  const cw = (canvas && canvas.clientWidth) ? canvas.clientWidth : 680;
+  const cardW = cw < 520 ? 186 : 216;
+  const cols = Math.max(1, Math.floor((cw - 20) / (cardW + 14)));
   const n = state.visionBoard.length;
-  const col = n % 3;
-  const row = Math.floor(n / 3);
-  return { x: 18 + col * 228 + (row % 2) * 10, y: 18 + row * 255 };
+  const col = n % cols;
+  const row = Math.floor(n / cols);
+  return { x: 14 + col * (cardW + 14), y: 14 + row * 415 };
 }
 
 function addCuratedToBoard(pickId) {
@@ -600,11 +604,14 @@ function autoArrangeBoard() {
   const cw = (canvas && canvas.clientWidth) ? canvas.clientWidth : 680;
   const cardW = cw < 520 ? 186 : 216;
   const cols = Math.max(1, Math.floor((cw - 20) / (cardW + 14)));
+  const colY = new Array(cols).fill(14);
   state.visionBoard.forEach((it, idx) => {
     const c = idx % cols;
-    const r = Math.floor(idx / cols);
+    const el = canvas ? canvas.querySelector('[data-vbid="' + it.id + '"]') : null;
+    const h = (el && el.offsetHeight) ? el.offsetHeight : 395;
     it.x = 14 + c * (cardW + 14);
-    it.y = 14 + r * 265;
+    it.y = colY[c];
+    colY[c] += h + 16;
   });
   persistDraft();
   renderVisionStep();
@@ -722,7 +729,7 @@ function renderVisionStep() {
   const cardsHtml = state.visionBoard.map(it => {
     const y = Math.max(8, it.y || 14);
     const x = Math.max(8, it.x || 14);
-    if (y + 300 > maxBottom) maxBottom = y + 320;
+    if (y + 440 > maxBottom) maxBottom = y + 460;
     const rCls = it.reaction === 'like' ? ' like' : (it.reaction === 'dislike' ? ' dislike' : '');
     let mediaHtml = '';
     if (it.image_data) {

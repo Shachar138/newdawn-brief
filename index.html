@@ -274,7 +274,8 @@ async function toggleAudioRecord(qid, btn) {
     mr.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
     mr.onstop = () => {
       stream.getTracks().forEach(t => t.stop());
-      const blob = new Blob(chunks, { type: mr.mimeType || 'audio/webm' });
+      const baseMime = (mr.mimeType || 'audio/webm').split(';')[0].trim() || 'audio/webm';
+      const blob = new Blob(chunks, { type: baseMime });
       const reader = new FileReader();
       reader.onloadend = () => {
         if (!state.audioNotes[qid]) state.audioNotes[qid] = [];
@@ -378,7 +379,7 @@ function renderStep() {
     const audios = (state.audioNotes[q.id] || []).map((a, ai) =>
       '<div class="audio-item"><audio controls src="' + escHtml(a.url) + '"></audio><button type="button" class="btn-quiet" onclick="removeAudio(\'' + safeQid + '\',' + ai + ')">מחק</button></div>'
     ).join('');
-    html += '<div class="q-block' + (isAnswered ? ' answered' : '') + '" data-qcard="' + safeQid + '"><div class="q-head"><span class="q-num' + (isAnswered ? ' done' : '') + '">' + (isAnswered ? '✓' : num) + '</span><span class="q-title">' + escHtml(q.title) + '</span></div>' + (q.help ? '<p class="q-help">' + escHtml(q.help) + '</p>' : '') + inp + '<div class="q-tools"><div class="tool-group">' + tagBtns + '</div><div class="tool-group">' + voiceBtns + '</div></div>' + (audios ? '<div class="audio-list">' + audios + '</div>' : '') + '</div>';
+    html += '<div class="q-block' + (isAnswered ? ' answered' : '') + '" data-qcard="' + safeQid + '"><div class="q-head"><span class="q-num' + (isAnswered ? ' done' : '') + '" data-num="' + num + '">' + (isAnswered ? '✓' : num) + '</span><span class="q-title">' + escHtml(q.title) + '</span></div>' + (q.help ? '<p class="q-help">' + escHtml(q.help) + '</p>' : '') + inp + '<div class="q-tools"><div class="tool-group">' + tagBtns + '</div><div class="tool-group">' + voiceBtns + '</div></div>' + (audios ? '<div class="audio-list">' + audios + '</div>' : '') + '</div>';
   });
 
   if (!SPEC.features || SPEC.features.section_attachments !== false) {
@@ -403,6 +404,11 @@ function renderStep() {
       if (card) {
         const ok = Boolean(el.value.trim() || state.tags[el.dataset.qid] || (state.audioNotes[el.dataset.qid] || []).length);
         card.classList.toggle('answered', ok);
+        const numEl = card.querySelector('.q-num');
+        if (numEl) {
+          numEl.classList.toggle('done', ok);
+          numEl.textContent = ok ? '✓' : (numEl.dataset.num || '');
+        }
       }
     });
   });

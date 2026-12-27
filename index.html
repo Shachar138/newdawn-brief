@@ -177,7 +177,7 @@ const APPS_SCRIPT_API_URL = 'https://script.google.com/macros/s/AKfycbzHlJ_LYsSX
 const params = new URLSearchParams(window.location.search);
 let PROJECT_SLUG = (params.get('p') || '').trim();
 const CLIENT_TOKEN = (params.get('t') || '').trim();
-const SHORT_CODE = (params.get('c') || (window.location.hash || '').replace(/^#/, '')).trim();
+const SHORT_CODE = (params.get('c') || params.get('k') || (window.location.hash || '').replace(/^#/, '')).trim();
 let STORAGE_KEY = 'nd_cf_draft_' + (PROJECT_SLUG || SHORT_CODE || 'default');
 
 let SPEC = null;
@@ -268,7 +268,7 @@ function authFields() {
 
 function authQuery(mode) {
   return SHORT_CODE
-    ? ('?mode=' + mode + '&c=' + encodeURIComponent(SHORT_CODE))
+    ? ('?mode=' + mode + '&k=' + encodeURIComponent(SHORT_CODE))
     : ('?mode=' + mode + '&p=' + encodeURIComponent(PROJECT_SLUG) + '&t=' + encodeURIComponent(CLIENT_TOKEN));
 }
 

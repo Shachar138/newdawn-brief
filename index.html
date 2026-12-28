@@ -177,7 +177,14 @@ const APPS_SCRIPT_API_URL = 'https://script.google.com/macros/s/AKfycbzHlJ_LYsSX
 const params = new URLSearchParams(window.location.search);
 let PROJECT_SLUG = (params.get('p') || '').trim();
 const CLIENT_TOKEN = (params.get('t') || '').trim();
-const SHORT_CODE = (params.get('c') || params.get('k') || (window.location.hash || '').replace(/^#/, '')).trim();
+function extractPathShortCode() {
+  const segs = window.location.pathname.replace(/^\/+|\/+$/g, '').split('/').filter(Boolean);
+  const filtered = (segs[0] === 'newdawn-brief') ? segs.slice(1) : segs;
+  if (filtered.length >= 2) return filtered[0] + '-' + filtered[1];
+  if (filtered.length === 1 && filtered[0].indexOf('-') !== -1 && filtered[0].indexOf('.') === -1) return filtered[0];
+  return '';
+}
+const SHORT_CODE = (params.get('c') || params.get('k') || extractPathShortCode() || (window.location.hash || '').replace(/^#/, '')).trim();
 let STORAGE_KEY = 'nd_cf_draft_' + (PROJECT_SLUG || SHORT_CODE || 'default');
 
 let SPEC = null;
